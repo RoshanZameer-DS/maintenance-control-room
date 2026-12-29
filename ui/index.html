@@ -19,6 +19,7 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0
 .enter .st{animation:in .4s cubic-bezier(.2,.7,.3,1) backwards;animation-delay:calc(var(--i,0)*45ms)}@keyframes in{from{opacity:0;transform:translateY(12px)}}
 .enter tbody tr{animation:fade .35s ease-out backwards;animation-delay:calc(var(--i,0)*30ms)}@keyframes fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{overflow:hidden}body{overflow-y:auto}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
 
@@ -335,7 +336,7 @@ document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')tip(e.tar
 document.addEventListener('focusin',e=>{if(e.target.matches?.('g[data-b]:focus-visible')){const r=e.target.getBoundingClientRect();tip(e.target,r.right-20,r.top)}else tip(null)});
 const VIEWS={'control-room':'Maintenance Control Room','report-a-fault':'Report a fault','fault-desk-tests':'Fault desk tests'};
 function go(){const h=location.hash.slice(1),v=VIEWS[h]?h:'control-room';if(v===S.view)return;Object.keys(VIEWS).forEach(x=>$('v-'+x).hidden=x!==v);$('title').textContent=VIEWS[v];$('teams').hidden=v!=='control-room';$('clear').hidden=v!=='control-room'||!S.b;
- document.querySelectorAll('.rail a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(S.view)scrollTo(0,0);S.view=v;tip(null);
+ document.querySelectorAll('.rail a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(S.view)document.body.scrollTo(0,0);S.view=v;tip(null);
  const e=$('v-'+v);e.classList.add('enter');setTimeout(()=>e.classList.remove('enter'),1500);if(v==='control-room')drawMain();if(v==='report-a-fault'){drawFault();flow()}if(v==='fault-desk-tests'){['t1','t2','t3'].forEach(k=>delete seen[k]);tests()}}
 addEventListener('hashchange',go);
 function start(d){if(d?.S){Object.assign(S,d.S,{view:''});(d.extra||[]).forEach(m=>{extra.push(m);add(m)});$('plumber').checked=d.plumber!==false;$('say').value=S.text}else{$('say').value=EX[0][1];typed()}
